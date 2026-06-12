@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project 4 – Form Design & Validation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<main>
+  <div class="card">
+
+    <div id="global-success" role="status" aria-live="polite"></div>
+
+    <header class="card-header">
+      <span class="badge">User Registration Form</span>
+      <h1>Create your account</h1>
+      <p class="subtitle">Fill in your details below. All fields are required.</p>
+    </header>
+
+    <form id="signup-form" novalidate>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="first-name">First Name</label>
+          <input
+            type="text" id="first-name" name="firstName"
+            placeholder="Ali"
+            autocomplete="given-name"
+            aria-required="true"
+            aria-describedby="first-name-error"
+          />
+          <span id="first-name-error" class="msg" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="last-name">Last Name</label>
+          <input
+            type="text" id="last-name" name="lastName"
+            placeholder="Khan"
+            autocomplete="family-name"
+            aria-required="true"
+            aria-describedby="last-name-error"
+          />
+          <span id="last-name-error" class="msg" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="email">Email Address</label>
+        <input
+          type="email" id="email" name="email"
+          placeholder="ali@example.com"
+          autocomplete="email"
+          aria-required="true"
+          aria-describedby="email-error"
+        />
+        <span id="email-error" class="msg" aria-live="polite"></span>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="pw-wrap">
+          <input
+            type="password" id="password" name="password"
+            placeholder="Min 8 chars · A-Z · 0-9 · symbol"
+            autocomplete="new-password"
+            aria-required="true"
+            aria-describedby="password-error"
+          />
+          <button type="button" class="pw-toggle" aria-label="Toggle password visibility" data-target="password">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+        <div class="strength-wrap" id="strength-wrap">
+          <div class="strength-label" id="strength-label">Strength: —</div>
+          <div class="strength-bar">
+            <div class="strength-fill" id="strength-fill"></div>
+          </div>
+        </div>
+        <span id="password-error" class="msg" aria-live="polite"></span>
+      </div>
+
+      <div class="field">
+        <label for="confirm-password">Confirm Password</label>
+        <div class="pw-wrap">
+          <input
+            type="password" id="confirm-password" name="confirmPassword"
+            placeholder="Re-enter password"
+            autocomplete="new-password"
+            aria-required="true"
+            aria-describedby="confirm-error"
+          />
+          <button type="button" class="pw-toggle" aria-label="Toggle confirm password visibility" data-target="confirm-password">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+        <span id="confirm-error" class="msg" aria-live="polite"></span>
+      </div>
+
+      <div class="check-field">
+        <input type="checkbox" id="terms" name="terms" aria-describedby="terms-error" />
+        <label for="terms">
+          I agree to the <a href="#">Terms of Service</a>
+          and <a href="#">Privacy Policy</a>
+        </label>
+      </div>
+      <span id="terms-error" class="msg" style="margin-top:-.75rem; margin-bottom:.75rem; display:block;" aria-live="polite"></span>
+
+      <button type="submit" class="btn-submit" id="submit-btn">Create Account</button>
+
+      <hr class="divider" />
+      <p class="login-link">Already have an account? <a href="#">Sign in</a></p>
+
+    </form>
+
+    <div id="payload-box" aria-live="polite"></div>
+
+  </div>
+</main>
+
+  <script src="script.js"></script>
+</body>
+</html>
